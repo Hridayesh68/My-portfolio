@@ -1,112 +1,183 @@
-import { useRef, useLayoutEffect, memo } from 'react';
-import { ExternalLink } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Card from './ui/Card';
+import { useState, useEffect, memo } from 'react';
+import { Award, ExternalLink, Eye, X } from 'lucide-react';
+import { CERTIFICATES } from '../data/portfolioData';
 
-gsap.registerPlugin(ScrollTrigger);
+const CertificateModal = memo(({ cert, onClose }) => {
+  useEffect(() => {
+    if (!cert) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [cert, onClose]);
 
-const certificates = [
-    {
-        id: 1,
-        title: 'FreeCodeCamp',
-        image: '/assets/certificates/freecode camp.png',
-        link: 'https://drive.google.com/file/d/1Wkzg2AwOVRt4JTNFtVniQWA2KydSJK7T/view?usp=sharing'
-    },
-    {
-        id: 2,
-        title: 'Mastering DSA',
-        image: '/assets/certificates/Mastering DSA.png',
-        link: 'https://drive.google.com/file/d/19cUZg4e1Gd2sHRkSYMwDrRXpQoH8VZcG/view?usp=sharing'
-    },
-    {
-        id: 3,
-        title: 'Cloud Computing (NPTEL)',
-        image: '/assets/certificates/Cloud_computing.png',
-        link: 'https://drive.google.com/file/d/1_9oPMONZ7iU4BtZbqNoBeF0d69CfWVh0/view?usp=sharing'
-    },
-    {
-        id: 4,
-        title: 'MBA Certificate',
-        image: '/assets/certificates/certificate mba.png',
-        link: 'https://drive.google.com/file/d/1TFcQsbhKjdjcG_l7bREtfajAwh41_Itw/view?usp=sharing'
-    },
-    {
-        id: 5,
-        title: 'IBM Certificate',
-        image: '/assets/certificates/ibm.jpg',
-        link: 'https://www.coursera.org/account/accomplishments/certificate/4N0LTGVYRUHT'
-    },
-    {
-        id: 6,
-        title: 'Google - The Bits and Bytes of Computer Networking',
-        image: '/assets/certificates/bits and bytes google.jpg',
-        link: 'https://www.coursera.org/account/accomplishments/certificate/DW2JYIVN4YKJ'
-    }
-];
+  if (!cert) return null;
 
-const CertCard = memo(({ cert }) => {
-    return (
-        <a href={cert.link} target="_blank" rel="noopener noreferrer" className="group cursor-pointer h-full animate-float block" style={{ animationDelay: `${cert.id * 0.2}s` }}>
-            <Card className="h-full border-2 border-transparent group-hover:border-primary/50 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_10px_30px_rgba(138,43,226,0.3)]">
-                <div className="relative h-64 overflow-hidden rounded-t-xl bg-[var(--bg-surface)]/50">
-                    <img
-                        src={cert.image}
-                        alt={cert.title}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out scale-100 group-hover:scale-110 opacity-90 group-hover:opacity-100"
-                        onError={(e) => { e.target.src = `https://via.placeholder.com/400x300?text=${encodeURIComponent(cert.title)}`; }}
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div className="bg-[var(--primary)]/20 p-3 rounded-full backdrop-blur-md text-[var(--text)] transform scale-50 group-hover:scale-100 transition-transform duration-300 delay-100">
-                            <ExternalLink size={24} />
-                        </div>
-                    </div>
-                </div>
-                <div className="p-6 bg-[var(--bg-surface)]">
-                    <h3 className="text-xl font-bold mb-2 text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">{cert.title}</h3>
-                </div>
-            </Card>
-        </a>
-    );
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cert-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface-container-lowest/85 backdrop-blur-sm"
+    >
+      <div className="modal-animate w-full max-w-2xl rounded-xl bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border accent-border shadow-2xl overflow-hidden flex flex-col max-h-[88dvh]">
+        <header className="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div className="flex flex-col gap-0.5">
+            <span className="font-mono text-mono-sm accent-text uppercase">
+              {cert.issuer} · {cert.date}
+            </span>
+            <h3 id="cert-modal-title" className="font-headline text-headline-md">
+              {cert.title}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close certificate preview"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border focus-accent shrink-0"
+          >
+            <X size={18} />
+          </button>
+        </header>
+
+        <div className="p-gutter-lg overflow-y-auto">
+          <img
+            src={cert.image}
+            alt={`${cert.title} certificate`}
+            className="w-full h-auto max-h-[60dvh] object-contain rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest"
+          />
+        </div>
+
+        <footer className="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a
+            href={cert.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="accent-bg accent-border inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-lg border interactive-lift focus-accent"
+          >
+            <span className="font-label text-label-lg">Open Official Credential</span>
+            <ExternalLink size={15} />
+          </a>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-gutter-md py-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border focus-accent font-label text-label-lg"
+          >
+            Close
+          </button>
+        </footer>
+      </div>
+    </div>
+  );
 });
 
 const Certificates = memo(() => {
-    const sectionRef = useRef(null);
+  const [previewCert, setPreviewCert] = useState(null);
 
-    useLayoutEffect(() => {
-        let ctx = gsap.context(() => {
-            gsap.from('.cert-header', {
-                y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
-                scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
-            });
-            gsap.from('.cert-card-item', {
-                y: 60, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'back.out(1.2)',
-                scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' }
-            });
-        }, sectionRef);
-        return () => ctx.revert();
-    }, []);
+  return (
+    <>
+      <section
+        id="certificates"
+        aria-labelledby="certificates-heading"
+        className="reveal-on-scroll rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg"
+      >
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-mono-sm accent-text uppercase">
+            VERIFIED CREDENTIALS · {CERTIFICATES.length} CERTIFICATIONS
+          </span>
+          <h2
+            id="certificates-heading"
+            className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Certifications &amp; Academic Credentials
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+            Verified coursework and technical certifications across Data Structures &amp; Algorithms, Cloud Computing, Computer Networking, and Full-Stack Web Engineering.
+          </p>
+        </div>
 
-    return (
-        <section id="certificates" ref={sectionRef} className="py-24 relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 z-10 relative">
+        {/* 3x2 Card-in-Card Grid matching code.html Skills styling */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch gap-gutter-md">
+          {CERTIFICATES.map((cert, index) => (
+            <article
+              key={cert.id}
+              style={{ '--reveal-delay': `${index * 40}ms` }}
+              className="reveal-on-scroll h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border interactive-lift flex flex-col justify-between gap-gutter-md"
+            >
+              <div className="flex flex-col gap-3">
+                <header className="flex items-center justify-between gap-gutter-sm">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-text">
+                    <Award size={12} aria-hidden="true" />
+                    <span>{cert.category}</span>
+                  </span>
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                    {cert.date}
+                  </span>
+                </header>
 
-                <div className="cert-header text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[var(--text)]">Certifications</h2>
-                    <div className="w-16 h-1.5 bg-primary mx-auto rounded-full"></div>
+                {/* Certificate Thumbnail */}
+                <button
+                  type="button"
+                  onClick={() => setPreviewCert(cert)}
+                  aria-label={`Preview ${cert.title} certificate`}
+                  className="w-full rounded-md overflow-hidden border border-light-outline-variant/80 dark:border-dark-outline-variant/80 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest focus-accent group"
+                >
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    loading="lazy"
+                    className="w-full aspect-[16/10] object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
+                  />
+                </button>
+
+                <div>
+                  <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug">
+                    {cert.title}
+                  </h3>
+                  <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                    Issued by {cert.issuer}
+                  </p>
                 </div>
+              </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {certificates.map((cert) => (
-                        <div key={cert.id} className="cert-card-item">
-                            <CertCard cert={cert} />
-                        </div>
-                    ))}
-                </div>
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                <button
+                  type="button"
+                  onClick={() => setPreviewCert(cert)}
+                  className="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover-accent-text focus-accent rounded"
+                >
+                  <Eye size={14} aria-hidden="true" />
+                  <span>Preview</span>
+                </button>
 
-            </div>
-        </section>
-    );
+                <a
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-label text-label-sm accent-text hover:underline focus-accent rounded"
+                >
+                  <span>Credential</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <CertificateModal cert={previewCert} onClose={() => setPreviewCert(null)} />
+    </>
+  );
 });
 
 export default Certificates;

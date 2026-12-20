@@ -1,170 +1,188 @@
-import { useState, useEffect, useRef } from 'react';
-import { Palette, Home, Code2, Briefcase, Award, Folder, Mail, User, ChevronRight, Menu, X } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+import { useState, memo } from 'react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
+import { PROFILE, NAV_LINKS } from '../data/portfolioData';
 
-gsap.registerPlugin(ScrollToPlugin);
+const ACCENT_OPTIONS = [
+  { id: 'cyan', label: 'Cyan accent theme', colorClass: 'bg-neon-cyan' },
+  { id: 'violet', label: 'Violet accent theme', colorClass: 'bg-neon-violet' },
+  { id: 'emerald', label: 'Emerald accent theme', colorClass: 'bg-neon-emerald' },
+];
 
-const Navbar = ({ theme, setTheme }) => {
-    const [scrolled, setScrolled] = useState(false);
-    const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
-    const [isMinimized, setIsMinimized] = useState(false);
-    const [isOpen, setIsOpen] = useState(false);
-    const themeMenuRef = useRef(null);
+const Navbar = memo(({ isDark, accent, toggleMode, setAccent, activeSection, onSelectSection }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (themeMenuRef.current && !themeMenuRef.current.contains(event.target)) {
-                setIsThemeMenuOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (onSelectSection) onSelectSection(id);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', `#${id}`);
+    }
+  };
 
-    const themes = [
-        { id: 'dark', name: 'Dark' },
-        { id: 'neon-pink', name: 'Neon' },
-        { id: 'matrix', name: 'Matrix' },
-    ];
+  return (
+    <header className="sticky top-0 z-40 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md">
+      <div className="max-w-5xl mx-auto px-4 sm:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+        {/* Brand Identity */}
+        <a
+          href="#home"
+          onClick={(e) => handleNavClick(e, 'home')}
+          className="flex items-center gap-gutter-sm focus-accent rounded shrink-0 group"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0 transition-transform duration-state-change group-hover:scale-105"
+          >
+            <rect
+              x="2"
+              y="2"
+              width="24"
+              height="24"
+              rx="6"
+              style={{ stroke: 'var(--accent-hex)' }}
+              strokeWidth="1.75"
+            />
+            <circle cx="9.5" cy="14" r="2.25" className="fill-neon-cyan" />
+            <circle cx="18.5" cy="9.5" r="2" className="fill-neon-violet" />
+            <circle cx="18.5" cy="18.5" r="2" className="fill-neon-emerald" />
+          </svg>
+          <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">
+            {PROFILE.name}
+          </span>
+        </a>
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 150);
-            setIsOpen(false);
-        };
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+        {/* Primary Navigation & Theme Switcher */}
+        <div className="flex items-center gap-gutter-sm lg:gap-gutter-md min-w-0">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-3.5">
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`font-mono text-mono-sm pb-0.5 border-b-2 transition-colors duration-state-change focus-accent rounded-sm whitespace-nowrap ${
+                    isActive
+                      ? 'accent-text accent-underline'
+                      : 'border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
 
-    useEffect(() => {
-        const handleResize = () => {
-            if (window.innerWidth >= 768) setIsOpen(false);
-        };
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    const scrollToSection = (id) => {
-        gsap.to(window, { duration: 1, scrollTo: id, ease: "power2.out" });
-    };
-
-    const navLinks = [
-        { name: 'Home', id: '#hero', icon: Home },
-        { name: 'Tech', id: '#tech-stack', icon: Code2 },
-        { name: 'Exp', id: '#experience', icon: Briefcase },
-        { name: 'Acheivements', id: '#achievements', icon: Award },
-        { name: 'Work', id: '#projects', icon: Folder },
-        { name: 'About', id: '#about', icon: User },
-    ];
-
-    return (
-        <div className="fixed inset-0 pointer-events-none z-[60]">
-            {/* Dynamic Dock Container */}
-            <div
-                className={`pointer-events-auto fixed transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] 
-                ${scrolled
-                        ? `right-4 top-1/2 -translate-y-1/2 flex-col rounded-2xl md:right-8 ${isMinimized ? 'hidden md:flex md:w-12 md:h-12 overflow-hidden' : `w-16 ${isOpen ? 'h-auto py-4' : 'h-16 md:h-auto'}`}`
-                        : `bottom-2 right-4 flex-row rounded-full h-16 md:bottom-4 md:right-8 ${isOpen ? 'flex-wrap justify-center h-auto py-2 w-[90%] max-w-[20rem] right-1/2 translate-x-1/2 md:right-8 md:translate-x-0 md:w-auto' : 'w-16 md:w-auto md:px-2'}`
-                    } 
-                bg-[var(--bg-surface)] backdrop-blur-md border border-[var(--border)] shadow-2xl flex items-center justify-around md:justify-center p-2 md:gap-4`}
+          {/* Multi-Mode Theme Switcher (Light/Dark + Cyan/Violet/Emerald) */}
+          <div
+            role="group"
+            aria-label="Theme switcher"
+            className="inline-flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shrink-0"
+          >
+            <button
+              id="theme-mode-toggle"
+              type="button"
+              onClick={toggleMode}
+              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              aria-pressed={isDark}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover-accent-border border border-transparent focus-accent transition-colors duration-state-change"
             >
-                {/* Mobile Hamburger Button */}
-                {!isMinimized && (
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className="md:hidden flex items-center justify-center p-3 text-[var(--text-muted)] hover:text-[var(--primary)] transition-all hover:scale-110"
-                        title="Menu"
-                    >
-                        {isOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
-                )}
+              {isDark ? (
+                <Moon size={14} className="accent-text shrink-0" aria-hidden="true" />
+              ) : (
+                <Sun size={14} className="accent-text shrink-0" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline font-label text-label-sm">
+                {isDark ? 'Dark' : 'Light'}
+              </span>
+            </button>
 
-                {/* Minimize/Expand Toggle (Side state only) */}
-                {scrolled && (
-                    <button
-                        onClick={() => setIsMinimized(!isMinimized)}
-                        className="hidden md:flex p-3 text-[var(--text-muted)] hover:text-[var(--primary)] transition-all hover:scale-110 mb-2"
-                        title={isMinimized ? "Expand" : "Minimize"}
-                    >
-                        <ChevronRight
-                            size={20}
-                            className={`transition-transform duration-500 ${isMinimized ? 'rotate-180' : 'rotate-0'}`}
-                        />
-                    </button>
-                )}
+            <span
+              className="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-0.5"
+              aria-hidden="true"
+            />
 
-                {!isMinimized && (
-                    <>
-                        {/* Nav Links */}
-                        {navLinks.map((link) => {
-                            const Icon = link.icon;
-                            return (
-                                <button
-                                    key={link.name}
-                                    onClick={() => { scrollToSection(link.id); setIsOpen(false); }}
-                                    className={`${isOpen ? 'flex' : 'hidden'} md:flex group relative items-center justify-center p-3 text-[var(--text-muted)] hover:text-[var(--primary)] transition-all hover:scale-110 active:scale-95`}
-                                    title={link.name}
-                                >
-                                    <Icon size={20} className="relative z-10" />
-                                    {/* Tooltip for side state */}
-                                    {scrolled && (
-                                        <span className="absolute right-full mr-4 px-2 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text)] text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none" style={{ fontFamily: 'var(--font-ui)' }}>
-                                            {link.name}
-                                        </span>
-                                    )}
-                                </button>
-                            );
-                        })}
+            {ACCENT_OPTIONS.map((opt) => {
+              const isSelected = accent === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  data-theme-accent={opt.id}
+                  onClick={() => setAccent(opt.id)}
+                  aria-label={opt.label}
+                  aria-pressed={isSelected}
+                  title={opt.label}
+                  className={`w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full ${opt.colorClass} focus-accent transition-transform duration-state-change ${
+                    isSelected
+                      ? 'ring-2 ring-light-on-surface dark:ring-dark-on-surface ring-offset-1 ring-offset-light-surface dark:ring-offset-dark-surface scale-105 opacity-100'
+                      : 'opacity-70 hover:opacity-100 hover:scale-105'
+                  }`}
+                />
+              );
+            })}
+          </div>
 
-                        {/* Divider (only in side state) */}
-                        {scrolled && <div className="w-8 h-[1px] bg-[var(--border)] my-2" />}
-
-                        {/* Theme Toggle */}
-                        <div className="relative" ref={themeMenuRef}>
-                            <button
-                                onClick={() => setIsThemeMenuOpen(!isThemeMenuOpen)}
-                                className="p-3 text-[var(--text-muted)] hover:text-[var(--primary)] transition-all hover:scale-110"
-                                title="Theme"
-                            >
-                                <Palette size={20} />
-                            </button>
-
-                            {isThemeMenuOpen && (
-                                <div className={`absolute ${scrolled ? 'bottom-0 right-full mr-4' : 'bottom-full left-1/2 -translate-x-1/2 mb-4'} w-32 bg-[var(--bg-elevated)] rounded-xl shadow-2xl border border-[var(--border)] py-1 overflow-hidden transition-all duration-300`}>
-                                    {themes.map((t) => (
-                                        <button
-                                            key={t.id}
-                                            onClick={() => {
-                                                setTheme(t.id);
-                                                setIsThemeMenuOpen(false);
-                                            }}
-                                            className={`w-full text-left px-4 py-2 text-xs transition-colors hover:bg-primary/10 ${theme === t.id ? 'text-primary font-bold bg-primary/5' : 'text-[var(--text-muted)]'}`}
-                                        >
-                                            {t.name}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Contact Button */}
-                        <button
-                            onClick={() => { scrollToSection('#contact'); setIsOpen(false); }}
-                            className={`${isOpen ? 'block' : 'hidden'} md:block p-3 text-[var(--text)] bg-[var(--bg-surface)] border border-[var(--border)] rounded-full hover:bg-[var(--bg-elevated)] hover:border-[var(--border-glow)] transition-all hover:scale-110 shadow-lg ${scrolled ? 'mt-0 md:mt-2' : ''}`}
-                            title="Contact Me"
-                        >
-                            <Mail size={20} />
-                        </button>
-                    </>
-                )}
-            </div>
-
-            {/* Logo/Name (Visible only when not scrolled or integrated into dock?) 
-                User said "remove navbar completely", so I'll keep it minimalist.
-            */}
+          {/* Mobile / Tablet Section Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label="Toggle navigation menu"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover-accent-border focus-accent transition-colors duration-state-change"
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
-    );
-};
+      </div>
+
+      {/* Smooth Grid-Row Mobile Navigation Drawer */}
+      <div className="lg:hidden">
+        <div
+          id="mobile-nav-drawer"
+          data-open={mobileMenuOpen ? 'true' : 'false'}
+          className={`accordion-grid bg-light-background/95 dark:bg-dark-background/95 ${
+            mobileMenuOpen
+              ? 'border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40'
+              : ''
+          }`}
+        >
+          <div className="accordion-inner">
+            <nav
+              aria-label="Mobile navigation"
+              className="w-full max-w-5xl mx-auto px-4 sm:px-page-margin py-3 grid grid-cols-2 sm:grid-cols-4 gap-2"
+            >
+              {NAV_LINKS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                    className={`px-3 py-2 rounded-lg text-center font-mono text-mono-sm border transition-colors duration-state-change ${
+                      isActive
+                        ? 'accent-bg accent-border'
+                        : 'bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+});
 
 export default Navbar;

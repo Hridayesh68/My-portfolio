@@ -1,16 +1,48 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-accent="cyan">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfoliov2</title>
-    <!-- Preload fonts to avoid layout shifts and FOUT -->
-    <link rel="preload" href="/fonts/HeadCapitalBoldGrunge-KV9RA.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preload" href="/fonts/KruelaRegular-2vA8o.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preload" href="/fonts/BebasNeueBold-w1w42.otf" as="font" type="font/otf" crossorigin>
+    <meta
+      name="description"
+      content="Hridayesh Deb Sarma — Computer Science Engineer, Full-Stack Developer, ML Enthusiast, Data Analyst, and Game Developer."
+    />
+    <title>Hridayesh Deb Sarma — Portfolio</title>
+
+    <!-- Google Fonts: Archivo, Commissioner, Spline Sans Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Commissioner:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-FOUC Theme & Accent Initialization -->
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var savedMode = localStorage.getItem('hds-theme-mode');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = savedMode ? savedMode === 'dark' : prefersDark !== false;
+          if (isDark) {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var savedAccent = localStorage.getItem('hds-theme-accent') || 'cyan';
+          if (['cyan', 'violet', 'emerald'].indexOf(savedAccent) === -1) {
+            savedAccent = 'cyan';
+          }
+          root.setAttribute('data-accent', savedAccent);
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
