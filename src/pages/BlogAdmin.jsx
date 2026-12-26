@@ -12,6 +12,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { renderMarkdownToHtml, slugify } from '../../scripts/markdown.mjs';
+import existingPosts from '../data/generatedPosts.json';
 
 /**
  * Compresses an uploaded image in-browser so total request stays well below Vercel's 4.5 MB limit.
@@ -53,14 +54,43 @@ export default function BlogAdmin() {
   const [authLoading, setAuthLoading] = useState(false);
 
   // Editor state
+  const [editingSlug, setEditingSlug] = useState('');
   const [title, setTitle] = useState('');
   const [subtitle, setSubtitle] = useState('');
   const [customSlug, setCustomSlug] = useState('');
   const [category, setCategory] = useState('technical');
   const [tagsInput, setTagsInput] = useState('');
   const [content, setContent] = useState('');
+  const [existingCoverImage, setExistingCoverImage] = useState('');
   const [images, setImages] = useState([]); // [{ filename, base64, isCover }]
   const [editorTab, setEditorTab] = useState('write'); // 'write' | 'preview'
+
+  const loadPostForEditing = (slugToLoad) => {
+    setPublishError('');
+    setPublishResult(null);
+    setImages([]);
+    if (!slugToLoad) {
+      setEditingSlug('');
+      setTitle('');
+      setSubtitle('');
+      setCustomSlug('');
+      setCategory('technical');
+      setTagsInput('');
+      setContent('');
+      setExistingCoverImage('');
+      return;
+    }
+    const found = existingPosts.find((p) => p.slug === slugToLoad);
+    if (!found) return;
+    setEditingSlug(found.slug);
+    setTitle(found.title || '');
+    setSubtitle(found.subtitle || '');
+    setCustomSlug(found.slug);
+    setCategory(found.category === 'entertainment' ? 'entertainment' : 'technical');
+    setTagsInput(Array.isArray(found.tags) ? found.tags.join(', ') : '');
+    setContent(found.content || '');
+    setExistingCoverImage(found.coverImage || '');
+  };
 
   const [publishing, setPublishing] = useState(false);
   const [publishError, setPublishError] = useState('');
@@ -158,6 +188,7 @@ export default function BlogAdmin() {
           category,
           tags,
           content,
+          coverImage: existingCoverImage,
           images,
         }),
       });
@@ -167,11 +198,14 @@ export default function BlogAdmin() {
         setPublishError(data?.error || 'Publish failed.');
       } else {
         setPublishResult(data);
-        setTitle('');
-        setSubtitle('');
-        setCustomSlug('');
-        setTagsInput('');
-        setContent('');
+        if (!editingSlug) {
+          setTitle('');
+          setSubtitle('');
+          setCustomSlug('');
+          setTagsInput('');
+          setContent('');
+          setExistingCoverImage('');
+        }
         setImages([]);
       }
     } catch {
@@ -257,16 +291,36 @@ export default function BlogAdmin() {
         </section>
       ) : (
         <section className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-mono-sm accent-text uppercase">
-              ADMIN PUBLISHER · GIT-BACKED CMS
-            </span>
-            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg">
-              Publish New Blog Post
-            </h1>
-            <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Commits Markdown + compressed images directly to GitHub. Vercel deploys static HTML &amp; RSS, and GitHub Actions routes to Dev.to or Medium email automatically.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-mono-sm accent-text uppercase">
+                ADMIN PUBLISHER · GIT-BACKED CMS
+              </span>
+              <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg">
+                {editingSlug ? 'Edit Existing Post' : 'Publish New Blog Post'}
+              </h1>
+              <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Commits Markdown + compressed images to GitHub. Technical edits auto-sync to Dev.to via PUT API after Vercel deploys.
+              </p>
+            </div>
+
+            <label className="flex flex-col gap-1 shrink-0 min-w-[220px]">
+              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                LOAD POST TO EDIT
+              </span>
+              <select
+                value={editingSlug}
+                onChange={(e) => loadPostForEditing(e.target.value)}
+                className="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-sm input-accent"
+              >
+                <option value="">+ Create New Post</option>
+                {existingPosts.map((p) => (
+                  <option key={p.slug} value={p.slug}>
+                    Edit: {p.title}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
           {publishResult && (
@@ -507,7 +561,13 @@ export default function BlogAdmin() {
               className="accent-bg accent-border inline-flex items-center justify-center gap-2 py-3 px-gutter-lg rounded-lg border font-label text-label-lg interactive-lift focus-accent disabled:opacity-60"
             >
               {publishing ? <Loader2 size={17} className="animate-spin" /> : <Send size={16} />}
-              <span>{publishing ? 'Committing to GitHub...' : 'Publish Blog Post'}</span>
+              <span>
+                {publishing
+                  ? 'Committing to GitHub...'
+                  : editingSlug
+                  ? 'Update & Sync Post'
+                  : 'Publish Blog Post'}
+              </span>
             </button>
           </form>
         </section>
