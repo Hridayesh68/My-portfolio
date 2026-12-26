@@ -14,6 +14,6 @@
     { "source": "/rss/(.*)", "destination": "/rss/$1" },
     { "source": "/blog", "destination": "/index.html" },
     { "source": "/blog/admin", "destination": "/index.html" },
-    { "source": "/((?!assets/|blog-images/|fonts/|platforms/|pngs/|tech-stack/|blog/[^/]+/?$|rss/|api/|GeneralCV-Hridayesh\\.pdf|vite\\.svg).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|blog-images/|fonts/|platforms/|pngs/|tech-stack/|blog/[^/]+/?$|rss/|api/|GeneralCV-Hridayesh\\.pdf|hd-logo\\.jpg|vite\\.svg).*)", "destination": "/index.html" }
   ]
 }

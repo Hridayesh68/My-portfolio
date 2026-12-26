@@ -50,27 +50,11 @@ const Navbar = memo(({ isDark, accent, toggleMode, setAccent, activeSection, onS
           onClick={(e) => handleNavClick(e, 'home')}
           className="flex items-center gap-gutter-sm focus-accent rounded shrink-0 group"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0 transition-transform duration-state-change group-hover:scale-105"
-          >
-            <rect
-              x="2"
-              y="2"
-              width="24"
-              height="24"
-              rx="6"
-              style={{ stroke: 'var(--accent-hex)' }}
-              strokeWidth="1.75"
-            />
-            <circle cx="9.5" cy="14" r="2.25" className="fill-neon-cyan" />
-            <circle cx="18.5" cy="9.5" r="2" className="fill-neon-violet" />
-            <circle cx="18.5" cy="18.5" r="2" className="fill-neon-emerald" />
-          </svg>
+          <img
+            src="/hd-logo.jpg"
+            alt="HD Dev Studio logo"
+            className="w-7 h-7 rounded-md object-cover border accent-border shrink-0 transition-transform duration-state-change group-hover:scale-105"
+          />
           <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">
             {PROFILE.name}
           </span>
