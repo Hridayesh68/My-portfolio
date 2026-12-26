@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/rss/(.*).xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/rss/(.*)", "destination": "/rss/$1" },
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/blog/admin", "destination": "/index.html" },
+    { "source": "/((?!assets/|blog-images/|fonts/|platforms/|pngs/|tech-stack/|blog/[^/]+/?$|rss/|api/|GeneralCV-Hridayesh\\.pdf|vite\\.svg).*)", "destination": "/index.html" }
+  ]
+}

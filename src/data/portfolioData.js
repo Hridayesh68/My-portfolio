@@ -34,6 +34,7 @@ export const NAV_LINKS = [
   { id: 'home', label: 'HOME' },
   { id: 'projects', label: 'PROJECTS' },
   { id: 'games-models', label: 'GAMES & 3D' },
+  { id: 'blog', label: 'BLOG' },
   { id: 'certificates', label: 'CERTIFICATES' },
   { id: 'skills', label: 'SKILLS' },
   { id: 'experience', label: 'EXPERIENCE' },

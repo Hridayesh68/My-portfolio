@@ -1,0 +1,40 @@
+name: Syndicate Blog Posts (Dev.to & Medium/Hashnode Email)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'content/posts/*.md'
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Optional post slug to syndicate manually (without .md)'
+        required: false
+        type: string
+
+jobs:
+  syndicate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install nodemailer for SMTP notifications
+        run: npm install --no-save nodemailer
+
+      - name: Route & syndicate post by category
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          MANUAL_SLUG: ${{ github.event.inputs.slug }}
+        run: node scripts/syndicate-post.mjs

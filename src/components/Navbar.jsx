@@ -1,4 +1,5 @@
 import { useState, memo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 import { PROFILE, NAV_LINKS } from '../data/portfolioData';
 
@@ -10,11 +11,29 @@ const ACCENT_OPTIONS = [
 
 const Navbar = memo(({ isDark, accent, toggleMode, setAccent, activeSection, onSelectSection }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isBlogRoute = location.pathname.startsWith('/blog');
+  const currentActive = isBlogRoute ? 'blog' : activeSection;
 
   const handleNavClick = (e, id) => {
     e.preventDefault();
     setMobileMenuOpen(false);
     if (onSelectSection) onSelectSection(id);
+
+    if (location.pathname !== '/') {
+      if (id === 'blog') {
+        navigate('/blog');
+        return;
+      }
+      navigate(`/#${id}`);
+      window.setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return;
+    }
+
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -61,7 +80,7 @@ const Navbar = memo(({ isDark, accent, toggleMode, setAccent, activeSection, onS
         <div className="flex items-center gap-gutter-sm lg:gap-gutter-md min-w-0">
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-3.5">
             {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = currentActive === item.id;
               return (
                 <a
                   key={item.id}
@@ -161,7 +180,7 @@ const Navbar = memo(({ isDark, accent, toggleMode, setAccent, activeSection, onS
               className="w-full max-w-5xl mx-auto px-4 sm:px-page-margin py-3 grid grid-cols-2 sm:grid-cols-4 gap-2"
             >
               {NAV_LINKS.map((item) => {
-                const isActive = activeSection === item.id;
+                const isActive = currentActive === item.id;
                 return (
                   <a
                     key={item.id}

@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-blog-static.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-blog-static.mjs && vite build && node scripts/build-blog-static.mjs --postbuild",
     "lint": "eslint .",
     "preview": "vite preview"
   },

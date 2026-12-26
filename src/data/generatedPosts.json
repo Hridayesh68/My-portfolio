@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "building-dev-studio-blog-architecture",
+    "title": "Building a Zero-Cost Git-Backed Blog with Automated Dev.to & Medium Routing",
+    "subtitle": "How hridayesh.debstudio.in publishes technical and entertainment posts without a database or paid CMS.",
+    "date": "2026-12-26",
+    "category": "technical",
+    "tags": [
+      "architecture",
+      "vercel",
+      "githubactions",
+      "webdev"
+    ],
+    "coverImage": "",
+    "published": true,
+    "readingTime": 1,
+    "content": "## Why Git-Backed + Serverless?\n\nRunning a personal dev studio blog shouldn't require paying for a database, a headless CMS, or an always-on workflow server. By combining **Vercel Serverless Functions**, **build-time static HTML generation**, and **GitHub Actions**, every post lives as a clean Markdown file right inside the portfolio repository.\n\n### How Category Routing Works\n\n- **Technical posts** (`category: technical`) are automatically published to **Dev.to** via its free REST API with `canonical_url` pointing back to `hridayesh.debstudio.in`, plus an email summary with a 1-click Hashnode import link.\n- **Entertainment posts** (`category: entertainment`) trigger an email notification with the live canonical URL, tags, and a direct `medium.com/p/import` link so Medium imports the full article, images, and canonical metadata in seconds.\n\n### Built-in RSS Feeds\n\nEvery build automatically generates split RSS feeds:\n\n- `/rss/tech.xml` — Technical, AI/ML, and engineering posts\n- `/rss/entertainment.xml` — Entertainment, gaming, and media posts",
+    "html": "<h2>Why Git-Backed + Serverless?</h2>\n<p>Running a personal dev studio blog shouldn&#39;t require paying for a database, a headless CMS, or an always-on workflow server. By combining <strong>Vercel Serverless Functions</strong>, <strong>build-time static HTML generation</strong>, and <strong>GitHub Actions</strong>, every post lives as a clean Markdown file right inside the portfolio repository.</p>\n<h3>How Category Routing Works</h3>\n<ul>\n<li><strong>Technical posts</strong> (<code>category: technical</code>) are automatically published to <strong>Dev.to</strong> via its free REST API with <code>canonical_url</code> pointing back to <code>hridayesh.debstudio.in</code>, plus an email summary with a 1-click Hashnode import link.</li>\n<li><strong>Entertainment posts</strong> (<code>category: entertainment</code>) trigger an email notification with the live canonical URL, tags, and a direct <code>medium.com/p/import</code> link so Medium imports the full article, images, and canonical metadata in seconds.</li>\n</ul>\n<h3>Built-in RSS Feeds</h3>\n<p>Every build automatically generates split RSS feeds:</p>\n<ul>\n<li><code>/rss/tech.xml</code> — Technical, AI/ML, and engineering posts</li>\n<li><code>/rss/entertainment.xml</code> — Entertainment, gaming, and media posts</li>\n</ul>"
+  }
+]
