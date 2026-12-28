@@ -9,6 +9,7 @@ import Certificates from './components/Certificates';
 import TechStack from './components/TechStack';
 import Experience from './components/Experience';
 import Achievements from './components/Achievements';
+import PortfolioChat from './components/PortfolioChat';
 import Contact from './components/Contact';
 import BlogIndex from './pages/BlogIndex';
 import BlogPost from './pages/BlogPost';
@@ -40,6 +41,7 @@ function PortfolioHome({ accent, setActiveSection }) {
       <TechStack />
       <Experience />
       <Achievements accent={accent} />
+      <PortfolioChat />
       <Contact />
     </div>
   );
