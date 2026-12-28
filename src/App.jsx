@@ -41,7 +41,6 @@ function PortfolioHome({ accent, setActiveSection }) {
       <TechStack />
       <Experience />
       <Achievements accent={accent} />
-      <PortfolioChat />
       <Contact />
     </div>
   );
@@ -92,6 +91,8 @@ function AppShell() {
           </p>
         </div>
       </footer>
+
+      <PortfolioChat />
     </div>
   );
 }
