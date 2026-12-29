@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { renderMarkdownToHtml, slugify } from '../../scripts/markdown.mjs';
 import existingPosts from '../data/generatedPosts.json';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 /**
  * Compresses an uploaded image in-browser so total request stays well below Vercel's 4.5 MB limit.
@@ -47,6 +48,13 @@ async function compressImageToBase64(file, maxWidth = 1400, quality = 0.82) {
 }
 
 export default function BlogAdmin() {
+  useDocumentMeta({
+    title: 'Admin Publisher — Hridayesh Deb Sarma',
+    description: 'Private admin editor for hridayesh.debstudio.in blog.',
+    canonicalPath: '/blog/admin',
+    robots: 'noindex, nofollow',
+  });
+
   const [authChecked, setAuthChecked] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState('');

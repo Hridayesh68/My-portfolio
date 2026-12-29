@@ -17,11 +17,20 @@ import BlogAdmin from './pages/BlogAdmin';
 import { NAV_LINKS, PROFILE } from './data/portfolioData';
 import { useThemeEngine } from './hooks/useThemeEngine';
 import { useScrollReveal, useActiveSection } from './hooks/useScrollReveal';
+import { useDocumentMeta } from './hooks/useDocumentMeta';
 
 function PortfolioHome({ accent, setActiveSection }) {
   const mainRef = useRef(null);
   const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), []);
   const [active] = useActiveSection(sectionIds);
+
+  useDocumentMeta({
+    title: 'Hridayesh Deb Sarma — Software, AI/ML & Full-Stack Engineer | hridayesh.debstudio.in',
+    description:
+      'Official portfolio and engineering blog of Hridayesh Deb Sarma (Hridayesh Debsarma) at hridayesh.debstudio.in — B.Tech CSE at LPU, Full-Stack Developer, AI/ML Engineer, Data Analyst, and Unity Game Developer.',
+    canonicalPath: '/',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  });
 
   useScrollReveal(mainRef);
 

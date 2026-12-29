@@ -6,6 +6,7 @@ import {
   MapPin,
   Linkedin,
   Github,
+  Globe,
   Send,
   Check,
   Copy,
@@ -147,7 +148,7 @@ const Contact = memo(() => {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:underline"
               >
                 /in/hridayesh-debsarma
@@ -165,10 +166,28 @@ const Contact = memo(() => {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:underline"
               >
                 github.com/Hridayesh68
+              </a>
+            </div>
+          </div>
+
+          {/* Dev.to Card */}
+          <div className="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border flex items-center gap-gutter-md">
+            <Globe size={19} className="accent-text shrink-0" aria-hidden="true" />
+            <div className="flex flex-col">
+              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                DEV.TO
+              </span>
+              <a
+                href={PROFILE.devto}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:underline"
+              >
+                dev.to/hridayesh_debsarma
               </a>
             </div>
           </div>

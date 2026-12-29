@@ -2,11 +2,25 @@ import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Copy, Check, ExternalLink } from 'lucide-react';
 import posts from '../data/generatedPosts.json';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function BlogPost() {
   const { slug } = useParams();
   const [copied, setCopied] = useState(false);
   const post = posts.find((p) => p.slug === slug);
+
+  useDocumentMeta({
+    title: post
+      ? `${post.title} — Hridayesh Deb Sarma`
+      : 'Article Not Found — Hridayesh Deb Sarma',
+    description: post
+      ? post.subtitle || post.title
+      : 'Requested blog article could not be found on hridayesh.debstudio.in.',
+    canonicalPath: post ? `/blog/${post.slug}` : `/blog/${slug || ''}`,
+    robots: post
+      ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      : 'noindex, nofollow',
+  });
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });

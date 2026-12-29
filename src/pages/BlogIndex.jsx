@@ -2,8 +2,17 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, PenSquare, Rss, Search, Clock } from 'lucide-react';
 import posts from '../data/generatedPosts.json';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function BlogIndex() {
+  useDocumentMeta({
+    title: 'Blog & Engineering Notes — Hridayesh Deb Sarma | hridayesh.debstudio.in',
+    description:
+      'Technical engineering deep-dives, AIOps case studies, and entertainment stories published canonically on hridayesh.debstudio.in.',
+    canonicalPath: '/blog',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  });
+
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
 

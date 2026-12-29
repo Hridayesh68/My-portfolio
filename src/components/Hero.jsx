@@ -113,7 +113,7 @@ const Hero = memo(() => {
         <a
           href={PROFILE.github}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border interactive-lift focus-accent"
         >
           <Github size={15} className="accent-text" aria-hidden="true" />
@@ -123,11 +123,20 @@ const Hero = memo(() => {
         <a
           href={PROFILE.linkedin}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border interactive-lift focus-accent"
         >
           <Linkedin size={15} className="accent-text" aria-hidden="true" />
           <span className="font-label text-label-lg">LinkedIn</span>
+        </a>
+
+        <a
+          href={PROFILE.devto}
+          target="_blank"
+          rel="me noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover-accent-border interactive-lift focus-accent"
+        >
+          <span className="font-label text-label-lg">Dev.to</span>
         </a>
       </div>
     </section>

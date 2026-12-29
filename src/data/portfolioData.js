@@ -26,6 +26,7 @@ export const PROFILE = {
   location: 'India · Open to Remote & Relocation',
   github: 'https://github.com/Hridayesh68',
   linkedin: 'https://www.linkedin.com/in/hridayesh-debsarma/',
+  devto: 'https://dev.to/hridayesh_debsarma',
   leetcode: 'https://leetcode.com/u/hridayeshdebsarma6/',
   hackerrank: 'https://hackerrank.com/hridayeshdebsar1',
 };
@@ -364,6 +365,7 @@ export const PLATFORMS = [
   { name: 'LeetCode', handle: '@hridayeshdebsarma6', url: 'https://leetcode.com/u/hridayeshdebsarma6/' },
   { name: 'HackerRank', handle: '@hridayeshdebsar1', url: 'https://hackerrank.com/hridayeshdebsar1' },
   { name: 'LinkedIn', handle: '/in/hridayesh-debsarma', url: 'https://www.linkedin.com/in/hridayesh-debsarma/' },
+  { name: 'Dev.to', handle: '@hridayesh_debsarma', url: 'https://dev.to/hridayesh_debsarma' },
   { name: 'Vercel', handle: 'Deployments', url: 'https://vercel.com/' },
   { name: 'Render', handle: 'Cloud Services', url: 'https://render.com' },
   { name: 'VS Code', handle: 'Primary Editor', url: 'https://code.visualstudio.com/' },

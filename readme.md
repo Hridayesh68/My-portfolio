@@ -129,13 +129,15 @@ Horizontal scrollable cards with:
 
 ## 🌐 Live Demo
 
-[https://hridayesh-portfolio.vercel.app](https://hridayesh-portfolio.vercel.app)
+- **Portfolio:** [https://hridayesh.debstudio.in](https://hridayesh.debstudio.in)
+- **Blog:** [https://hridayesh.debstudio.in/blog](https://hridayesh.debstudio.in/blog)
 
 ---
 
 ## 📬 Contact
 
 - **LinkedIn** — [hridayesh-debsarma](https://www.linkedin.com/in/hridayesh-debsarma/)
+- **Dev.to** — [hridayesh_debsarma](https://dev.to/hridayesh_debsarma)
 - **LeetCode** — [hridayeshdebsarma6](https://leetcode.com/u/hridayeshdebsarma6/)
 - **GitHub** — [Hridayesh68](https://github.com/Hridayesh68)
 

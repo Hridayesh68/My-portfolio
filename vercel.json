@@ -1,5 +1,31 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "debstudio.in" }],
+      "destination": "https://hridayesh.debstudio.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.debstudio.in" }],
+      "destination": "https://hridayesh.debstudio.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "hridayesh-portfolio.vercel.app" }],
+      "destination": "https://hridayesh.debstudio.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "my-portfolio-five-ebon-52.vercel.app" }],
+      "destination": "https://hridayesh.debstudio.in/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/rss/(.*).xml",
@@ -7,13 +33,40 @@
         { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=300" }
       ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/blog/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/rss/(.*)", "destination": "/rss/$1" },
-    { "source": "/blog", "destination": "/index.html" },
-    { "source": "/blog/admin", "destination": "/index.html" },
-    { "source": "/((?!assets/|blog-images/|fonts/|platforms/|pngs/|tech-stack/|blog/[^/]+/?$|rss/|api/|GeneralCV-Hridayesh\\.pdf|hd-logo\\.jpg|vite\\.svg).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|blog-images/|fonts/|platforms/|pngs/|tech-stack/|blog(?:/[^/]+)?/?$|rss/|api/|GeneralCV-Hridayesh\\.pdf|hd-logo\\.jpg|vite\\.svg|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
   ]
 }
